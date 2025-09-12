@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>비대면 인증서 신청(사업자&개인범용)</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Noto+Sans+KR:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="title">비대면 인증서 신청(사업자&개인범용)</div>
+      <div class="steps">
+        <div class="step active">
+          <div class="step-circle">1</div>
+          약관동의
+        </div>
+        <div class="step-sep">-</div>
+        <div class="step">
+          <div class="step-circle">2</div>
+          본인인증
+        </div>
+        <div class="step-sep">-</div>
+        <div class="step">
+          <div class="step-circle">3</div>
+          정보입력
+        </div>
+        <div class="step-sep">-</div>
+        <div class="step">
+          <div class="step-circle">4</div>
+          비대면인증
+        </div>
+        <div class="step-sep">-</div>
+        <div class="step">
+          <div class="step-circle">5</div>
+          비용결제
+        </div>
+      </div>
+      <div class="subtitle">사업자/개인 범용 인증서 동시 발급</div>
+      <div style="font-size: 1.25rem; font-weight: 700; margin-bottom: 18px">
+        약관 동의
+      </div>
+      <div class="agreement-section">
+        <div class="agreements">
+          <div class="agreement-item agreement-item1">
+            <input type="checkbox" id="agreement1" checked />
+            <label for="agreement1"
+              >이용약관 동의 <span class="required">(필수)</span></label
+            >
+          </div>
+          <div class="agreement-item agreement-item2">
+            <input type="checkbox" id="agreement2" checked />
+            <label for="agreement2"
+              >개인정보 수집 및 이용 동의
+              <span class="required">(필수)</span></label
+            >
+          </div>
+          <div class="agreement-item agreement-item3">
+            <input type="checkbox" id="agreement3" checked />
+            <label for="agreement3"
+              >고유식별정보의 수집 및 이용 동의
+              <span class="required">(필수)</span></label
+            >
+          </div>
+          <div class="agreement-item agreement-item4">
+            <input type="checkbox" id="agreement4" checked />
+            <label for="agreement4"
+              >민감정보 수집 이용 동의
+              <span class="required">(필수)</span></label
+            >
+          </div>
+          <div class="agreement-item agreement-item5">
+            <input type="checkbox" id="marketing" checked />
+            <label for="marketing"
+              >개인정보 마케팅에 관한 동의
+              <span class="optional">(선택)</span></label
+            >
+          </div>
+          <div class="agreement-item agreement-item6">
+            <input type="checkbox" id="advertisement" checked />
+            <label for="advertisement"
+              >광고성 정보 수신 동의 <span class="optional">(선택)</span></label
+            >
+          </div>
+        </div>
+        <div class="contact-choice">
+          <label><input type="checkbox" id="email" checked /> E-mail</label>
+          <label><input type="checkbox" id="phone" checked /> 휴대폰</label>
+        </div>
+        <div class="all-agree-row">
+          <label
+            ><input type="checkbox" id="allAgree" checked /> 전체 동의</label
+          >
+        </div>
+      </div>
+      <button class="next-btn">다음 →</button>
+    </div>
+
+    <script>
+      // 마케팅 동의 체크박스
+      const marketingCheckbox = document.getElementById('marketing');
+      // 연락처 선택 체크박스들
+      const emailCheckbox = document.getElementById('email');
+      const phoneCheckbox = document.getElementById('phone');
+      // 전체 동의 체크박스
+      const allAgreeCheckbox = document.getElementById('allAgree');
+      // 모든 개별 체크박스들
+      const individualCheckboxes = document.querySelectorAll(
+        '#agreement1, #agreement2, #agreement3, #agreement4, #marketing, #advertisement, #email, #phone'
+      );
+
+      // 마케팅 동의 체크박스 변경 이벤트
+      marketingCheckbox.addEventListener('change', function () {
+        if (this.checked) {
+          // 마케팅 동의가 체크되면 E-mail과 휴대폰을 자동 체크
+          emailCheckbox.checked = true;
+          phoneCheckbox.checked = true;
+        } else {
+          // 마케팅 동의가 해제되면 E-mail과 휴대폰도 해제
+          emailCheckbox.checked = false;
+          phoneCheckbox.checked = false;
+        }
+        updateAllAgree();
+      });
+
+      // 전체 동의 체크박스 변경 이벤트
+      allAgreeCheckbox.addEventListener('change', function () {
+        const isChecked = this.checked;
+        individualCheckboxes.forEach((checkbox) => {
+          checkbox.checked = isChecked;
+        });
+      });
+
+      // 개별 체크박스들 변경 이벤트
+      individualCheckboxes.forEach((checkbox) => {
+        checkbox.addEventListener('change', updateAllAgree);
+      });
+
+      // 전체 동의 상태 업데이트 함수
+      function updateAllAgree() {
+        const allChecked = Array.from(individualCheckboxes).every(
+          (checkbox) => checkbox.checked
+        );
+        allAgreeCheckbox.checked = allChecked;
+      }
+
+      // E-mail, 휴대폰 체크박스가 해제되면 마케팅 동의도 해제
+      emailCheckbox.addEventListener('change', function () {
+        if (!this.checked) {
+          marketingCheckbox.checked = false;
+        }
+        updateAllAgree();
+      });
+
+      phoneCheckbox.addEventListener('change', function () {
+        if (!this.checked) {
+          marketingCheckbox.checked = false;
+        }
+        updateAllAgree();
+      });
+    </script>
+  </body>
+</html>
